@@ -2,11 +2,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LiGri Watch Store</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>LiGri Watch Store</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="dark-mode">
 
 <!-- Loader -->
@@ -18,10 +19,14 @@
 <!-- Toast -->
 <div id="toast"></div>
 
+<!-- Header -->
 <header>
   <div class="container">
-    <img src="images/logo.png" class="logo" alt="Logo">
 
+    <!-- LOGO -->
+    <img src="images/logo.png" id="site-logo" class="logo" alt="LiGri Logo">
+
+    <!-- Mobile Menu -->
     <button class="menu-btn" onclick="toggleMenu()">☰</button>
 
     <nav id="nav">
@@ -30,23 +35,41 @@
         <li><a href="#watches">Watches</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li class="cart" onclick="toggleCart()">🛒 <span id="cart-count">0</span></li>
-        <li><button class="theme-btn" onclick="toggleTheme()">🌙</button></li>
+
+        <li class="cart" onclick="toggleCart()">
+          🛒 <span id="cart-count">0</span>
+        </li>
+
+        <li>
+          <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+        </li>
+
+        <li>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </li>
       </ul>
     </nav>
+
   </div>
 </header>
 
+<!-- Hero -->
 <section id="home" class="hero">
   <h1>Luxury Watches</h1>
   <p>Discover timeless elegance</p>
   <button onclick="scrollToSection('watches')">Shop Now</button>
 </section>
 
+<!-- Products -->
 <section id="watches" class="section dark">
   <h2>Our Watches</h2>
 
-  <input type="text" id="search" placeholder="Search watches..." onkeyup="filterProducts()">
+  <input
+    type="text"
+    id="search"
+    placeholder="Search watches..."
+    onkeyup="filterProducts()"
+  >
 
   <div class="cards" id="products">
 
@@ -54,30 +77,38 @@
       <img src="images/golden.png" alt="Gold Watch">
       <h3>Gold Watch</h3>
       <p>$120</p>
-      <button onclick="addToCart('Gold Watch',120,'images/golden.png')">Add to Cart</button>
+      <button onclick="addToCart('Gold Watch',120,'images/golden.png')">
+        Add to Cart
+      </button>
     </div>
 
     <div class="card reveal">
       <img src="images/silver.jpg" alt="Silver Watch">
       <h3>Silver Watch</h3>
       <p>$100</p>
-      <button onclick="addToCart('Silver Watch',100,'images/silver.jpg')">Add to Cart</button>
+      <button onclick="addToCart('Silver Watch',100,'images/silver.jpg')">
+        Add to Cart
+      </button>
     </div>
 
     <div class="card reveal">
       <img src="images/classic.jpg" alt="Classic Watch">
       <h3>Classic Watch</h3>
       <p>$90</p>
-      <button onclick="addToCart('Classic Watch',90,'images/classic.jpg')">Add to Cart</button>
+      <button onclick="addToCart('Classic Watch',90,'images/classic.jpg')">
+        Add to Cart
+      </button>
     </div>
 
   </div>
 </section>
 
+<!-- Reviews -->
 <section id="reviews" class="section">
   <h2>Customer Reviews</h2>
 
   <div class="review-box">
+
     <div class="star-select" id="star-select">
       <span onclick="setStars(1)">★</span>
       <span onclick="setStars(2)">★</span>
@@ -87,17 +118,22 @@
     </div>
 
     <textarea id="review-text" placeholder="Write your review..."></textarea>
+
     <button onclick="addReview()">Submit Review</button>
+    <button onclick="deleteMyReview()">Delete My Review</button>
+
   </div>
 
   <div id="review-list" class="review-list"></div>
 </section>
 
+<!-- Contact -->
 <section id="contact" class="section dark">
   <h2>Contact Us</h2>
+
   <div class="contact-box">
-    <p><strong>Email:</strong> example@mail.com</p>
-    <p><strong>Phone:</strong> +123 456 789</p>
+    <p><strong>Email:</strong> ligri.sevan@mail.com</p>
+    <p><strong>Phone:</strong> +374-14-14-14-14</p>
 
     <p>
       <a href="https://google.com" target="_blank" class="site-link">
@@ -108,11 +144,12 @@
 </section>
 
 <footer>
-  <p>© 2026 Watch Store</p>
+  <p>© 2026 LiGri Watches</p>
 </footer>
 
 <!-- Cart -->
 <div id="cart-panel" class="cart-panel">
+
   <div class="cart-header">
     <h2>Your Cart</h2>
     <button class="close-cart" onclick="toggleCart()">✕</button>
@@ -124,8 +161,9 @@
     <input type="text" id="discount-code" placeholder="Discount code">
     <button onclick="applyDiscount()">Apply</button>
   </div>
+
 </div>
 
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
